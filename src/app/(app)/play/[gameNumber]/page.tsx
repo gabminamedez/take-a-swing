@@ -1,14 +1,25 @@
-import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+
+import { GameClient } from "@/components/game/game-client";
+import { ensureProfile } from "@/lib/games/ensure-profile";
+import { getGameView, getSamplePlayers } from "@/lib/games/play";
+import { createClient } from "@/lib/supabase/server";
 
 export default async function GamePage({ params }: { params: Promise<{ gameNumber: string }> }) {
-  const { gameNumber } = await params;
-  return (
-    <section>
-      <h1 className="tas-display text-[40px] leading-none">Game {gameNumber}</h1>
-      <p className="tas-muted mt-3">The game board lands in a later ticket.</p>
-      <Link href="/play" className="tas-btn mt-6">
-        Back to games
-      </Link>
-    </section>
-  );
+  const { gameNumber: raw } = await params;
+  const gameNumber = /^\d{1,3}$/.test(raw) ? Number(raw) : NaN;
+  if (!Number.isInteger(gameNumber) || gameNumber < 1 || gameNumber > 300) notFound();
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login");
+  await ensureProfile(user);
+
+  const [game, samples] = await Promise.all([getGameView(user.id, gameNumber), getSamplePlayers()]);
+  if (!game) notFound();
+
+  // key resets client state when navigating between games
+  return <GameClient key={game.gameNumber} initial={game} samples={samples} />;
 }

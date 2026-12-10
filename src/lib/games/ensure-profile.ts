@@ -2,9 +2,11 @@ import { eq } from "drizzle-orm";
 import type { User } from "@supabase/supabase-js";
 
 import { getDb } from "@/db";
-import { games, poolPlayers, poolVersions, profiles } from "@/db/schema";
+import { games, players, poolPlayers, poolVersions, profiles } from "@/db/schema";
 
 import { dealGames } from "./shuffle";
+
+const DEMO_GAME_ONE_PLAYER_ID = 660271;
 
 function baseDisplayName(user: User) {
   const meta = user.user_metadata ?? {};
@@ -57,8 +59,11 @@ export async function ensureProfile(user: User): Promise<void> {
       .from(poolPlayers)
       .where(eq(poolPlayers.poolVersionId, pool.id));
 
+    // Demo: game 1 is always Shohei Ohtani (MLB person id 660271).
+    const [ohtani] = await tx.select({ id: players.id }).from(players).where(eq(players.id, DEMO_GAME_ONE_PLAYER_ID));
+
     await tx.insert(games).values(
-      dealGames(pooled.map((p) => p.playerId)).map((g) => ({ userId: user.id, ...g })),
+      dealGames(pooled.map((p) => p.playerId), undefined, ohtani?.id).map((g) => ({ userId: user.id, ...g })),
     );
   });
 }

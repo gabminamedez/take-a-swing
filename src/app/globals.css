@@ -129,3 +129,7 @@ body {
 
 @media (max-width: 420px) { .tas-tile { font-size: 11px; } .tas-card { padding: var(--space-4); } }
 @media (prefers-reduced-motion: reduce) { .tas-btn { transition: none; } }
+
+/* Tile flip for freshly submitted guesses; disabled under reduced motion. */
+@keyframes tas-flip { 0% { transform: rotateX(90deg); opacity: 0; } 100% { transform: rotateX(0); opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { .tas-flip { animation: tas-flip 360ms steps(4) both; } }

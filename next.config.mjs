@@ -6,7 +6,7 @@ const CSP = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${IS_DEV ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://img.mlbstatic.com",
   "font-src 'self'",
   `connect-src 'self' ${SUPABASE_URL}`,
   "frame-ancestors 'self'",
