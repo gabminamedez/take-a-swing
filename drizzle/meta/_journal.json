@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796910456651,
+      "tag": "0000_optimal_swarm",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796910458611,
+      "tag": "0001_leaderboard_stats_view",
+      "breakpoints": true
+    }
+  ]
+}

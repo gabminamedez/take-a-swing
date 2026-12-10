@@ -25,3 +25,5 @@ pnpm dev
 | `pnpm build`     | Production build       |
 | `pnpm typecheck` | TypeScript check       |
 | `pnpm lint`      | ESLint                 |
+| `pnpm db:generate` | Generate a Drizzle migration from `src/db/schema.ts` |
+| `pnpm db:migrate`  | Apply migrations in `drizzle/` to `DATABASE_URL` |
