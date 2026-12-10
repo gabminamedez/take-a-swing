@@ -1,0 +1,33 @@
+[project]
+name = "api"
+version = "0.1.0"
+description = "web-template FastAPI service"
+requires-python = "~=3.12.12"
+readme = "README.md"
+dependencies = [
+    "alembic>=1.13,<2",
+    "argon2-cffi>=25.1,<26",
+    "cryptography>=44",
+    "cuid2>=2.0.1,<3",
+    "fastapi>=0.115",
+    "joserfc>=1.0,<2",
+    "psycopg2-binary>=2.9.9,<3",
+    "pydantic[email]>=2.7,<3",
+    "python-dotenv>=1.0,<2",
+    "sqlalchemy>=2.0.30,<3",
+    "uvicorn[standard]>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "httpx",
+    "pytest",
+    "pytest-cov",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = "."
+addopts = ["--import-mode=importlib"]

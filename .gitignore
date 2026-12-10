@@ -1,0 +1,35 @@
+# Env files (commit the .env.sample files only)
+.env
+*.env
+!.env.sample
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+/.idea
+*.iml
+/.zed/
+
+# Others
+tmp/
+.tmp/
+*.log
