@@ -1,0 +1,131 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ── Design tokens: Take a Swing ("scoreboard arcade") ── */
+:root,
+[data-theme="night"] {
+  --field: #020f24;
+  --field-raised: #041e42;
+  --field-sunken: #01091a;
+  --line: #1e3a66;
+  --line-strong: #4a6a9c;
+  --chalk: #f4efe4;
+  --chalk-muted: #a9b8d0;
+  --focus: #f5c531;
+  --shadow-pixel: 4px 4px 0 0 #000000;
+  --shadow-pixel-sm: 2px 2px 0 0 #000000;
+}
+
+[data-theme="day"] {
+  --field: #f4efe4;
+  --field-raised: #fffdf7;
+  --field-sunken: #e9e2d3;
+  --line: #c9bfa9;
+  --line-strong: #6e6656;
+  --chalk: #041e42;
+  --chalk-muted: #4a5a75;
+  --focus: #041e42;
+  --shadow-pixel: 4px 4px 0 0 #041e42;
+  --shadow-pixel-sm: 2px 2px 0 0 #041e42;
+}
+
+:root {
+  --mlb-navy: #041e42;
+  --mlb-red: #bf0d3e;
+  --mlb-red-press: #8e0a2f;
+  --on-red: #ffffff;
+  --hit: #34a853;
+  --close: #f5c531;
+  --miss: #9b0a31;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --radius-0: 0px;
+  --radius-1: 2px;
+  --border-1: 2px;
+  --border-2: 4px;
+}
+
+@theme inline {
+  --color-field: var(--field);
+  --color-field-raised: var(--field-raised);
+  --color-field-sunken: var(--field-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-chalk: var(--chalk);
+  --color-chalk-muted: var(--chalk-muted);
+  --color-mlb-navy: var(--mlb-navy);
+  --color-mlb-red: var(--mlb-red);
+  --color-mlb-red-press: var(--mlb-red-press);
+  --color-on-red: var(--on-red);
+  --color-hit: var(--hit);
+  --color-close: var(--close);
+  --color-miss: var(--miss);
+
+  /* shadcn/ui semantic aliases */
+  --color-background: var(--field);
+  --color-foreground: var(--chalk);
+  --color-card: var(--field-raised);
+  --color-card-foreground: var(--chalk);
+  --color-muted: var(--field-sunken);
+  --color-muted-foreground: var(--chalk-muted);
+  --color-border: var(--line-strong);
+  --color-input: var(--line-strong);
+  --color-ring: var(--focus);
+  --color-primary: var(--mlb-red);
+  --color-primary-foreground: var(--on-red);
+  --color-destructive: var(--miss);
+
+  --font-display: var(--font-jersey), "Silkscreen", monospace;
+  --font-arcade: var(--font-silkscreen), ui-monospace, monospace;
+  --font-body: var(--font-barlow), "Arial Narrow", system-ui, sans-serif;
+  --font-sans: var(--font-barlow), "Arial Narrow", system-ui, sans-serif;
+
+  --radius: 0px;
+}
+
+body {
+  margin: 0;
+  background: var(--field);
+  color: var(--chalk);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* ── Shared tas-* classes (ported from the design system bundle) ── */
+.tas-arcade { font-family: var(--font-arcade); text-transform: uppercase; }
+.tas-display { font-family: var(--font-display); font-weight: 400; }
+.tas-muted { color: var(--chalk-muted); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.tas-card { background: var(--field-raised); border: var(--border-1) solid var(--line-strong); box-shadow: var(--shadow-pixel); padding: var(--space-5); border-radius: var(--radius-0); }
+
+.tas-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); font-family: var(--font-arcade); font-size: 14px; line-height: 20px; letter-spacing: .02em; text-transform: uppercase; padding: var(--space-3) var(--space-4); border: var(--border-1) solid var(--line-strong); border-radius: var(--radius-0); background: var(--field-raised); color: var(--chalk); box-shadow: var(--shadow-pixel); cursor: pointer; transition: transform 60ms steps(2), box-shadow 60ms steps(2); }
+.tas-btn:active, .tas-btn.is-pressed { transform: translate(2px, 2px); box-shadow: var(--shadow-pixel-sm); }
+.tas-btn--primary { background: var(--mlb-red); border-color: var(--mlb-red-press); color: var(--on-red); }
+.tas-btn--primary:hover { background: var(--mlb-red-press); }
+.tas-btn--ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--chalk-muted); }
+.tas-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.tas-board { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: var(--space-1); max-width: 432px; }
+.tas-board__head { font-family: var(--font-arcade); font-size: 11px; line-height: 16px; text-transform: uppercase; color: var(--chalk-muted); text-align: center; }
+.tas-tile { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-arcade); font-weight: 700; font-size: 12px; line-height: 14px; text-transform: uppercase; border: var(--border-1) solid var(--line-strong); border-radius: var(--radius-1); background: var(--field-sunken); color: var(--chalk); }
+.tas-tile.is-hit { background: var(--hit); color: var(--mlb-navy); border-color: var(--mlb-navy); }
+.tas-tile.is-close { background: var(--close); color: var(--mlb-navy); border-color: var(--mlb-navy); }
+.tas-tile.is-miss { background-color: var(--miss); color: var(--on-red); border-color: var(--line-strong); background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.10) 0 2px, transparent 2px 6px); }
+.tas-tile__arrow { font-size: 11px; line-height: 11px; }
+.tas-guess-name { font-weight: 600; margin: var(--space-3) 0 var(--space-1); }
+
+.tas-input { width: 100%; box-sizing: border-box; font-family: var(--font-body); font-size: 16px; line-height: 24px; padding: var(--space-3) var(--space-4); background: var(--field-sunken); color: var(--chalk); border: var(--border-1) solid var(--line-strong); border-radius: var(--radius-0); }
+.tas-input::placeholder { color: var(--chalk-muted); }
+
+.tas-badge { display: inline-block; font-family: var(--font-arcade); font-weight: 700; font-size: 11px; line-height: 16px; text-transform: uppercase; padding: 0 var(--space-2); border: var(--border-1) solid var(--line-strong); color: var(--chalk); }
+
+@media (max-width: 420px) { .tas-tile { font-size: 11px; } .tas-card { padding: var(--space-4); } }
+@media (prefers-reduced-motion: reduce) { .tas-btn { transition: none; } }

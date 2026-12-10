@@ -1,16 +1,8 @@
-# Env files (commit the .env.sample files only)
+# Env files (commit .env.example only)
 .env
+.env.*
 *.env
-!.env.sample
-
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-.pytest_cache/
-.coverage
-htmlcov/
+!.env.example
 
 # Node / Next.js
 node_modules/
